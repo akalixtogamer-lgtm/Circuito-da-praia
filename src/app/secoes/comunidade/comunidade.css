@@ -5,10 +5,11 @@
 .topo a { margin-bottom: 24px; }
 .mural { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .mural app-foto { height: 280px; border: 1px solid var(--vidro-borda); border-radius: var(--r-lg); }
-.mural .principal { grid-column: 1 / -1; height: 480px; border-radius: 40px; }
+/* Foto quadrada: o corte vai da ponta da tenda até a areia, com o grupo inteiro no quadro. */
+.mural .principal { --foco: 50% 84%; grid-column: 1 / -1; height: auto; aspect-ratio: 1000 / 540; border-radius: 40px; }
 
 @media (max-width: 800px) {
   .mural { grid-template-columns: 1fr; gap: 16px; }
-  .mural .principal { height: 320px; border-radius: var(--r-xl); }
+  .mural .principal { --foco: 50% 80%; --credito-top: 12px; --credito-bottom: auto; aspect-ratio: 4 / 3; border-radius: var(--r-xl); }
   .mural app-foto { height: 240px; }
 }
