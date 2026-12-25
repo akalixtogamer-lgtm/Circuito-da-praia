@@ -1,0 +1,42 @@
+<section class="hero" id="inicio" aria-labelledby="titulo-hero">
+  <span class="orb orb-laranja o1"></span>
+  <span class="orb orb-sol o2"></span>
+  <span class="orb orb-mar o3"></span>
+
+  <div class="container grade">
+    <div class="texto">
+      <p class="overline">Assessoria esportiva na praia</p>
+      <h1 id="titulo-hero">Treine na areia, <br>de frente para o <br>Pão de Açúcar.</h1>
+      <p class="apoio">
+        Funcional, HIIT, altinha, natação no mar e corrida em grupo.
+        Tudo na Praia do Flamengo, embaixo da tenda laranja.
+      </p>
+      <div class="acoes">
+        <a appBotao class="brilho" [href]="linkAula" target="_blank" rel="noopener">Agendar aula experimental, R$ 50</a>
+        <a appBotao="espelho" href="#planos">Ver planos</a>
+      </div>
+      <dl class="numeros">
+        <div><dt>modalidades</dt><dd class="numero cromo">8</dd></div>
+        <div><dt>por semana na areia</dt><dd class="numero cromo">5x</dd></div>
+        <div><dt>começa o treino</dt><dd class="numero cromo">6h30</dd></div>
+      </dl>
+    </div>
+
+    <div class="visual">
+      <app-foto
+        class="foto"
+        src="images/hero-treino-areia.jpg"
+        alt="Mulher correndo descalça na areia, com o Pão de Açúcar ao fundo"
+        post="https://www.instagram.com/p/DedEZ4MDPQHUtenC30Bs7KXNyOFy-yFuTYYQwY0/"
+        [prioridade]="true">
+        <p class="aviso"><span class="avatar" aria-hidden="true">CP</span>Seg a sex, 6h30</p>
+      </app-foto>
+      <a class="espelho cartao" href="#correcp">
+        <span class="tag">Corrida noturna</span>
+        <span class="nome">CorreCP</span>
+        <span class="hora cromo-sol">19h</span>
+        <span class="nota">Toda quarta</span>
+      </a>
+    </div>
+  </div>
+</section>

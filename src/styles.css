@@ -1,0 +1,20 @@
+@import '@fontsource/federo/latin-400.css';
+@import '@fontsource/barlow-condensed/latin-500.css';
+@import '@fontsource/barlow-condensed/latin-700.css';
+@import '@fontsource/jetbrains-mono/latin-400.css';
+@import '@fontsource-variable/open-sans';
+@import './styles/tokens.css';
+@import './styles/base.css';
+@import './styles/componentes.css';
+
+/* Fedora, do Figma, não existe no Google Fonts nem no Fontsource, então
+   usa Federo como substituta gratuita até o dono enviar o arquivo da
+   fonte. Se Fedora estiver instalada no computador, ela vence. */
+@font-face {
+  font-family: 'Fedora';
+  src: local('Fedora');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+

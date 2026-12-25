@@ -1,0 +1,24 @@
+<section aria-labelledby="titulo-vitrine" [class.parado]="parado()">
+  <h2 id="titulo-vitrine">Tudo o que o Circuito oferece</h2>
+  <div class="janela">
+    @for (fileira of fileiras; track $index; let volta = $odd) {
+      <div class="trilho" [class.volta]="volta" [style.--itens]="fileira.length">
+        @for (copia of copias; track copia) {
+          <ul [attr.aria-hidden]="copia ? 'true' : null" [class.copia]="copia">
+            @for (p of fileira; track p.nome) {
+              <li>
+                <a [href]="p.destino" [attr.tabindex]="copia ? -1 : null" (click)="abrir(p)">
+                  <app-icone [nome]="p.icone" />
+                  <span>{{ p.nome }}</span>
+                </a>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    }
+  </div>
+  <button type="button" (click)="parado.set(!parado())">
+    {{ parado() ? 'Retomar movimento' : 'Pausar movimento' }}
+  </button>
+</section>

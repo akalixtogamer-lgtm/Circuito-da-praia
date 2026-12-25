@@ -1,0 +1,14 @@
+.o1 { width: 1000px; height: 1000px; left: -300px; top: 0; }
+.container { position: relative; }
+.topo { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0 40px; margin-bottom: 48px; }
+.cabecalho { margin-bottom: 24px; }
+.topo a { margin-bottom: 24px; }
+.mural { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.mural app-foto { height: 280px; border: 1px solid var(--vidro-borda); border-radius: var(--r-lg); }
+.mural .principal { grid-column: 1 / -1; height: 480px; border-radius: 40px; }
+
+@media (max-width: 800px) {
+  .mural { grid-template-columns: 1fr; gap: 16px; }
+  .mural .principal { height: 320px; border-radius: var(--r-xl); }
+  .mural app-foto { height: 240px; }
+}

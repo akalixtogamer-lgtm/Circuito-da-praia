@@ -1,0 +1,12 @@
+.pular {
+  position: fixed;
+  z-index: 30;
+  top: 8px;
+  left: 8px;
+  padding: 12px 20px;
+  border-radius: var(--r-pill);
+  background: var(--noite-950);
+  color: #fff;
+  transform: translateY(-80px);
+}
+.pular:focus { transform: none; }

@@ -1,0 +1,9 @@
+<section id="convenios" aria-labelledby="titulo-convenios">
+  <div class="container faixa">
+    <h2 id="titulo-convenios">Já tem um benefício? Use aqui.</h2>
+    <ul>
+      @for (nome of nomes; track nome) { <li>{{ nome }}</li> }
+    </ul>
+    <a appBotao="vidro" [href]="link" target="_blank" rel="noopener">Como usar o meu</a>
+  </div>
+</section>

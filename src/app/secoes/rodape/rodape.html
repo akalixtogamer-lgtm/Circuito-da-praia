@@ -1,0 +1,22 @@
+<footer>
+  <span class="orb orb-laranja o1"></span>
+  <div class="container">
+    <div class="chamada">
+      <p class="titulo">A areia está te esperando.</p>
+      <a appBotao [href]="linkAula" target="_blank" rel="noopener">Agendar aula experimental, R$ 50</a>
+    </div>
+    <div class="colunas">
+      <img src="brand/logo-horizontal-branco.svg" width="253" height="60" alt="Circuito da Praia, assessoria esportiva" loading="lazy">
+      <ul aria-label="Contato">
+        <li><a [href]="linkAula" target="_blank" rel="noopener">WhatsApp {{ contato.telefone }}</a></li>
+        <li><a [href]="contato.instagram" target="_blank" rel="noopener">Instagram &#64;circuitodapraia</a></li>
+        <li><a [href]="'mailto:' + contato.email">{{ contato.email }}</a></li>
+      </ul>
+      <ul aria-label="Planos e endereço">
+        <li><a [href]="contato.nextfit" target="_blank" rel="noopener">Contratar plano no NextFit</a></li>
+        <li><a [href]="contato.rota" target="_blank" rel="noopener">{{ contato.endereco }}</a></li>
+      </ul>
+    </div>
+    <p class="legal">CNPJ {{ contato.cnpj }}</p>
+  </div>
+</footer>

@@ -1,0 +1,19 @@
+<header class="barra" [class.rolou]="rolou() || aberto()" [class.aberto]="aberto()">
+  <a class="logo" href="#inicio" aria-label="Circuito da Praia, início">
+    <img src="brand/logo-horizontal-branco.svg" width="185" height="44" alt="">
+  </a>
+  <nav id="menu" aria-label="Principal">
+    @for (link of links; track link.href) {
+      <a [href]="link.href" (click)="aberto.set(false)">{{ link.texto }}</a>
+    }
+  </nav>
+  <a appBotao class="cta" [href]="linkAula" target="_blank" rel="noopener">Quero treinar</a>
+  <button
+    class="menu"
+    type="button"
+    aria-controls="menu"
+    [attr.aria-expanded]="aberto()"
+    (click)="aberto.set(!aberto())">
+    {{ aberto() ? 'Fechar' : 'Menu' }}
+  </button>
+</header>

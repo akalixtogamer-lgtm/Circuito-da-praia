@@ -1,0 +1,51 @@
+.o1 { width: 1000px; height: 1000px; left: -480px; top: 80px; opacity: 0.6; }
+.o2 { width: 900px; height: 900px; right: -420px; bottom: -200px; }
+.container { position: relative; }
+
+.topo { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0 40px; margin-bottom: clamp(32px, 4vw, 56px); }
+.cabecalho { margin-bottom: 24px; }
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.filtros button {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid var(--vidro-borda);
+  border-radius: var(--r-pill);
+  background: var(--vidro);
+  color: var(--texto-2);
+  font: 600 14px/1.3 var(--f-texto);
+  cursor: pointer;
+}
+.filtros button:hover { color: #fff; }
+.filtros button[aria-pressed='true'] { border-color: var(--marca); background: var(--tinta-marca-24); color: #fff; }
+
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 24px; }
+.luz-mar { --luz: var(--mar-500); }
+.cartao { display: flex; flex-direction: column; overflow: hidden; }
+.capa { height: 220px; }
+.icone {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--vidro-borda);
+  border-radius: 14px;
+  background: #0d080780;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: #fff;
+}
+.corpo { flex: 1; display: grid; grid-template-rows: auto 1fr auto; gap: 10px; padding: 24px; }
+h3 { font-size: 28px; line-height: 1.2; }
+.corpo p { font-size: 15px; color: var(--texto-2); }
+
+/* O link do título cobre o card inteiro. O crédito da foto continua clicável por cima. */
+h3 a { text-decoration: none; }
+h3 a::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: var(--r-lg); }
+h3 a:focus-visible { outline: none; }
+h3 a:focus-visible::after { outline: 3px solid var(--sol-500); outline-offset: -3px; }
+.ir { margin-top: 6px; font: 600 14px/1.3 var(--f-texto); color: var(--marca-2); }
+.ir::after { content: '\2192'; display: inline-block; margin-left: 8px; transition: transform 0.3s; }
+li:hover .ir::after { transform: translateX(6px); }

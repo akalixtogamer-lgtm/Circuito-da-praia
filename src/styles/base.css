@@ -1,0 +1,25 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 32px; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--noite-950);
+  color: var(--texto);
+  font: 400 16px/1.6 var(--f-texto);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-family: var(--f-titulo); font-weight: 400; text-wrap: balance; }
+img, iframe { display: block; max-width: 100%; }
+a { color: inherit; }
+
+:focus-visible { outline: 3px solid var(--sol-500); outline-offset: 3px; }
+.tema-claro :focus-visible { outline-color: var(--laranja-700); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

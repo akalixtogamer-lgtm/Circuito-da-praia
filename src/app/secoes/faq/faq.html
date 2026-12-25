@@ -1,0 +1,18 @@
+<section class="secao tema-claro" id="duvidas" aria-labelledby="titulo-faq">
+  <span class="orb orb-vivo o1"></span>
+  <span class="orb orb-vivo volta o2"></span>
+  <div class="container grade">
+    <div class="cabecalho">
+      <h2 id="titulo-faq">Antes de pisar na areia</h2>
+      <p>As dúvidas mais comuns de quem vai fazer a primeira aula.</p>
+    </div>
+    <div>
+      @for (d of duvidas; track d.pergunta; let primeira = $first) {
+        <details name="faq" [attr.open]="primeira ? '' : null">
+          <summary>{{ d.pergunta }}</summary>
+          <p>{{ d.resposta }}</p>
+        </details>
+      }
+    </div>
+  </div>
+</section>

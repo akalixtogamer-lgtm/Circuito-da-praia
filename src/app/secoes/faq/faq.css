@@ -1,0 +1,50 @@
+.grade { position: relative; display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(8px, 6vw, 88px); align-items: start; }
+.grade > * { min-width: 0; }
+
+/* Luzes atrás do vidro. Sem elas, o vidro some no fundo liso. */
+.o1 { width: 820px; height: 820px; right: -60px; top: -120px; background: radial-gradient(closest-side, #ff7a5980, #ff7a5900); }
+.o2 { width: 760px; height: 760px; right: 24%; bottom: -260px; background: radial-gradient(closest-side, #0fa3b159, #0fa3b100); }
+
+/* Glass/Light do Figma na pergunta aberta. A margem negativa mantém o texto alinhado. */
+details {
+  --lado: 24px;
+  margin-inline: calc(var(--lado) * -1);
+  padding-inline: var(--lado);
+  border: 1px solid transparent;
+  border-radius: var(--r-lg);
+  background: linear-gradient(#5c1a0633 0 0) bottom / calc(100% - var(--lado) * 2) 1px no-repeat;
+  interpolate-size: allow-keywords;
+  transition: background-color 0.35s, border-color 0.35s, box-shadow 0.35s, margin-block 0.35s;
+}
+details[open] {
+  margin-block: 12px;
+  border-color: var(--vidro-borda);
+  background: var(--vidro);
+  box-shadow: 0 16px 40px #5c1a0624, inset 0 1px 0 var(--vidro-luz);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+details::details-content {
+  height: 0;
+  overflow: clip;
+  opacity: 0;
+  transition: height 0.35s ease, opacity 0.35s, content-visibility 0.35s allow-discrete;
+}
+details[open]::details-content { height: auto; opacity: 1; }
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 22px;
+  font: 600 18px/1.4 var(--f-texto);
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after { content: '+'; font: 700 32px/1 var(--f-numero); color: var(--marca); }
+details[open] summary::after { content: '\2212'; }
+summary:hover { color: var(--marca); }
+details p { padding-bottom: 24px; max-width: 60ch; color: var(--texto-2); }
+@media (max-width: 980px) { .grade { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { details { --lado: 14px; } }

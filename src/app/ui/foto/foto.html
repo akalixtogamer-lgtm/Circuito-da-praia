@@ -1,0 +1,14 @@
+<img class="pista" src="elementos/pista.svg" alt="">
+@if (src() && !falhou()) {
+  <img
+    class="imagem"
+    [attr.loading]="prioridade() ? 'eager' : 'lazy'"
+    [attr.fetchpriority]="prioridade() ? 'high' : null"
+    [src]="src()"
+    [alt]="alt()"
+    (error)="falhou.set(true)">
+  @if (post()) {
+    <a class="credito" [href]="post()" target="_blank" rel="noopener">Foto: &#64;circuitodapraia</a>
+  }
+}
+<ng-content />

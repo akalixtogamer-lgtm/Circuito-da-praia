@@ -1,0 +1,21 @@
+<section class="secao tema-claro" id="lugar" aria-labelledby="titulo-lugar">
+  <div class="container grade">
+    <div>
+      <div class="cabecalho">
+        <h2 id="titulo-lugar">Procure a tenda laranja</h2>
+        <p>{{ contato.endereco }}. Na areia, com o Pão de Açúcar na frente.</p>
+      </div>
+      <dl>
+        <div><dt>Segunda a sexta</dt><dd>06:30 às 08:30</dd></div>
+        <div><dt>CorreCP, quarta</dt><dd>19:00</dd></div>
+        <div><dt>Sábado e domingo</dt><dd>Fechado</dd></div>
+      </dl>
+      <a appBotao icone="local" [href]="contato.rota" target="_blank" rel="noopener">Traçar rota</a>
+    </div>
+    <iframe
+      title="Mapa: Praia do Flamengo, 200, Rio de Janeiro"
+      src="https://www.google.com/maps?q=Praia+do+Flamengo+200+Rio+de+Janeiro&output=embed"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</section>

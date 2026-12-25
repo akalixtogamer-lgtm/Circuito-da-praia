@@ -1,0 +1,16 @@
+<section class="secao tema-claro" id="como-funciona" aria-labelledby="titulo-como">
+  <div class="container">
+    <div class="cabecalho">
+      <h2 id="titulo-como">Da primeira aula à rotina</h2>
+    </div>
+    <ol>
+      @for (p of passos; track p.titulo; let i = $index) {
+        <li>
+          <span class="n" aria-hidden="true">{{ i + 1 }}</span>
+          <h3>{{ p.titulo }}</h3>
+          <p>{{ p.texto }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

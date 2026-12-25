@@ -1,0 +1,36 @@
+<section class="secao" id="modalidades" aria-labelledby="titulo-modalidades">
+  <span class="orb orb-laranja orb-vivo o1"></span>
+  <span class="orb orb-mar orb-vivo volta o2"></span>
+  <div class="container">
+    <div class="topo">
+      <div class="cabecalho">
+        <h2 id="titulo-modalidades">Oito jeitos de treinar na praia</h2>
+        <p>Do funcional à travessia no mar. A corrida entra só no CorreCP e no Biathlon.</p>
+      </div>
+      <div class="filtros" role="group" aria-label="Filtrar modalidades">
+        @for (f of filtros; track f.texto) {
+          <button type="button" [attr.aria-pressed]="filtro() === f.valor" (click)="filtro.set(f.valor)">
+            {{ f.texto }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <ul class="grade">
+      @for (m of lista(); track m.nome) {
+        <li appLuz [class.luz-mar]="m.grupo === 'Mar'">
+          <article class="vidro vivo-corpo cartao">
+          <app-foto class="capa" [src]="m.foto" [alt]="m.alt ?? ''" [post]="m.post" [gradiente]="m.gradiente">
+            <span class="icone"><app-icone [nome]="m.icone" /></span>
+          </app-foto>
+          <div class="corpo">
+            <h3><a href="#planos" (click)="escolher(m.nome)">{{ m.nome }}</a></h3>
+            <p>{{ m.texto }}</p>
+            <span class="ir" aria-hidden="true">Ver planos</span>
+          </div>
+          </article>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

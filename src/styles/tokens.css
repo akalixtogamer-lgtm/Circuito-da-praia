@@ -1,0 +1,75 @@
+/* Valores lidos das variáveis e estilos do arquivo Figma, Design System v1.0. */
+:root {
+  --laranja-50: #fff1eb;
+  --laranja-100: #ffdccb;
+  --laranja-300: #f79a74;
+  --laranja-500: #e75328;
+  --laranja-700: #a8330f;
+  --laranja-900: #5c1a06;
+  --coral-300: #ffb09b;
+  --coral-500: #ff7a59;
+  --sol-300: #ffd37a;
+  --sol-500: #ffb238;
+  --sol-700: #c77a00;
+  --mar-300: #7fd8df;
+  --mar-500: #0fa3b1;
+  --mar-700: #0b6e78;
+  --areia-50: #fbf6f0;
+  --areia-100: #f4ebdf;
+  --noite-950: #0d0807;
+  --noite-900: #160e0b;
+  --noite-800: #241713;
+  --noite-600: #4a3a33;
+  --cinza-300: #c9bcb4;
+
+  /* Tema Dark */
+  --texto: #ffffff;
+  --texto-2: var(--cinza-300);
+  --marca: var(--laranja-500);
+  --marca-2: var(--coral-500);
+  --destaque: var(--sol-500);
+  --vidro: #ffffff0f;
+  --vidro-borda: #ffffff24;
+  --vidro-luz: #ffffff1f;
+  --vidro-sombra: 0 24px 64px #00000073;
+  --tinta-marca: #e7532829;
+  --tinta-marca-24: #e753283d;
+
+  /* Gradientes */
+  --por-do-sol: linear-gradient(167deg, #a8330f 0%, #e75328 32%, #ff7a59 53%, #ffb238 71%);
+  --orla: linear-gradient(130deg, #e75328 0%, #ff7a59 39%, #0fa3b1 71%);
+  --mare: linear-gradient(135deg, #0b6e78 0%, #7fd8df 100%);
+  --calor: linear-gradient(135deg, #5c1a06 0%, #a8330f 50%, #e75328 100%);
+  --noite: linear-gradient(180deg, #0d0807 0%, #241713 60%, #5c1a06 100%);
+  --areia: linear-gradient(180deg, #fbf6f0 0%, #f4ebdf 60%, #ffdccb 100%);
+  --cromo: linear-gradient(145deg, #f5f5f7 0%, #a6abb3 22%, #ffffff 48%, #d9dce1 52%, #5e636b 78%, #f5f5f7 100%);
+  --cromo-laranja: linear-gradient(145deg, #ffdccb 0%, #e75328 20%, #fff1eb 46%, #f79a74 54%, #a8330f 80%, #ffb09b 100%);
+  --cromo-sol: linear-gradient(160deg, #fff1eb 0%, #ffb238 25%, #ffffff 48%, #ffd37a 55%, #c77a00 80%, #ffd37a 100%);
+
+  /* Famílias */
+  --f-titulo: 'Fedora', 'Federo', Georgia, serif;
+  --f-texto: 'Open Sans Variable', 'Open Sans', system-ui, sans-serif;
+  --f-numero: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Raios */
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --r-pill: 999px;
+}
+
+/* Tema Light do Figma, aplicado por seção */
+.tema-claro {
+  --texto: var(--noite-950);
+  --texto-2: var(--noite-600);
+  --marca: var(--laranja-700);
+  --marca-2: var(--laranja-700);
+  --destaque: var(--sol-700);
+  --vidro: #ffffff8c;
+  --vidro-borda: #ffffffd9;
+  --vidro-luz: #ffffff;
+  --vidro-sombra: 0 24px 64px #5c1a061f;
+  --tinta-marca: #e753281f;
+  --tinta-marca-24: #e753282e;
+}

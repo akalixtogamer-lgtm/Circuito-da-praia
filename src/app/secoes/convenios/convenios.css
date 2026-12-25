@@ -1,0 +1,5 @@
+section { padding-block: 8px clamp(72px, 9vw, 120px); }
+.faixa { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; padding-block: 40px; border-block: 1px solid var(--vidro-borda); }
+h2 { font-size: 28px; line-height: 1.2; }
+ul { display: flex; flex-wrap: wrap; gap: 8px 36px; }
+li { font: 600 22px/1.35 var(--f-texto); }

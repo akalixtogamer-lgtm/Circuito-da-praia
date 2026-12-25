@@ -1,0 +1,152 @@
+/* Peças do Design System usadas por mais de uma seção. */
+.container { width: min(1280px, 100% - 40px); margin-inline: auto; }
+
+.secao { position: relative; padding-block: clamp(72px, 9vw, 120px); overflow: clip; color: var(--texto); }
+.secao.tema-claro { background: var(--areia); }
+
+.cabecalho { display: grid; gap: 16px; max-width: 720px; margin-bottom: clamp(32px, 4vw, 56px); }
+.cabecalho h2 { font-size: clamp(34px, 4.4vw, 48px); line-height: 1.1; letter-spacing: -0.01em; }
+.cabecalho p { font-size: 18px; color: var(--texto-2); max-width: 60ch; }
+
+.tag {
+  font: 700 12px/1.3 var(--f-texto);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--marca);
+}
+
+/* Glass/Card, estilo Glass/Dark M */
+.vidro {
+  background: var(--vidro);
+  border: 1px solid var(--vidro-borda);
+  border-radius: var(--r-lg);
+  box-shadow: var(--vidro-sombra), inset 0 1px 0 var(--vidro-luz);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+
+/* Mirror/Card: vidro, borda cromada, brilho diagonal e luz interna. Um por composição. */
+.espelho {
+  position: relative;
+  border-radius: var(--r-xl);
+  background:
+    linear-gradient(141deg, #fff0 32%, #ffffff2e 35.4%, #fff0 39.6%),
+    var(--vidro);
+  box-shadow:
+    0 24px 60px #00000080,
+    inset 0 18px 28px -6px #ffffff1a,
+    inset 0 -10px 24px -4px #00000059;
+  -webkit-backdrop-filter: blur(32px);
+  backdrop-filter: blur(32px);
+}
+.espelho::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #ffffffe6, #ffffff26 50%, #ffffff99);
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* Metric: números em Barlow Condensed com cromo */
+.numero { font: 700 56px/1 var(--f-numero); letter-spacing: -0.005em; }
+.cromo, .cromo-sol, .cromo-laranja {
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.cromo { background-image: var(--cromo); }
+.cromo-sol { background-image: var(--cromo-sol); }
+.cromo-laranja { background-image: var(--cromo-laranja); }
+
+/* Orbs de luz atrás do vidro */
+.orb { position: absolute; border-radius: 50%; pointer-events: none; }
+.orb-laranja { background: radial-gradient(closest-side, #e7532899, #e7532800); }
+.orb-sol { background: radial-gradient(closest-side, #ffb2384d, #ffb23800); }
+.orb-mar { background: radial-gradient(closest-side, #0fa3b159, #0fa3b100); }
+
+/* Badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border: 1px solid currentColor;
+  border-radius: var(--r-pill);
+  background: var(--tinta-marca);
+  color: var(--marca-2);
+  font: 700 11px/1.3 var(--f-texto);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.badge-mar { color: var(--mar-300); background: #0fa3b129; }
+.badge-sol { color: var(--sol-500); background: #ffb23829; }
+
+/* Luz de fundo: os orbs passeiam devagar atrás dos cards */
+.orb-vivo { animation: deriva 12s ease-in-out infinite alternate; will-change: transform; }
+.orb-vivo.volta { animation-duration: 16s; animation-direction: alternate-reverse; }
+@keyframes deriva {
+  from { transform: translate3d(-12%, -8%, 0) scale(0.9); }
+  to { transform: translate3d(38%, 22%, 0) scale(1.15); }
+}
+
+/*
+ * Card vivo: salta, acende por trás e a luz segue o cursor.
+ * O salto fica no filho. A área de hover (.vivo) não se move, e o card não treme na borda.
+ */
+.vivo { --luz: #ff7a59; position: relative; display: grid; }
+.vivo::before {
+  content: '';
+  position: absolute;
+  inset: -28px;
+  border-radius: 60px;
+  background: radial-gradient(closest-side, var(--luz), transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.vivo-corpo {
+  position: relative;
+  transition: transform 0.5s cubic-bezier(0.34, 1.7, 0.5, 1), border-color 0.3s;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.vivo-corpo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0px), #ffffff3d, #ffb2381f 45%, transparent 75%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.vivo:focus-within { z-index: 2; }
+.vivo:focus-within::before { opacity: 0.45; }
+.vivo:focus-within > .vivo-corpo { transform: translateY(-12px) scale(1.02); border-color: var(--luz); }
+@media (hover: hover) {
+  .vivo:hover { z-index: 2; }
+  .vivo:hover::before { opacity: 0.45; }
+  .vivo:hover > .vivo-corpo { transform: translateY(-12px) scale(1.02); border-color: var(--luz); }
+  .vivo:hover > .vivo-corpo::after { opacity: 1; }
+}
+.vivo:active > .vivo-corpo { transform: translateY(-3px) scale(0.99); transition-duration: 0.12s; }
+
+/* Ao chegar nos planos, cada card acende e salta em sequência */
+.vivo.acender-a::before { animation: acender-a 1.1s var(--atraso, 0s) ease-out; }
+.vivo.acender-b::before { animation: acender-b 1.1s var(--atraso, 0s) ease-out; }
+.vivo.acender-a > .vivo-corpo { animation: saltar-a 0.8s var(--atraso, 0s) ease-out; }
+.vivo.acender-b > .vivo-corpo { animation: saltar-b 0.8s var(--atraso, 0s) ease-out; }
+@keyframes acender-a { 35% { opacity: 0.7; } }
+@keyframes acender-b { 35% { opacity: 0.7; } }
+@keyframes saltar-a { 35% { transform: translateY(-14px) scale(1.02); } 70% { transform: translateY(2px); } }
+@keyframes saltar-b { 35% { transform: translateY(-14px) scale(1.02); } 70% { transform: translateY(2px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .vivo > .vivo-corpo { transform: none !important; }
+}

@@ -1,0 +1,12 @@
+.grade { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
+.cabecalho { margin-bottom: 32px; }
+dl { margin-bottom: 32px; }
+dl div { display: flex; justify-content: space-between; gap: 16px; padding-block: 14px; border-bottom: 1px solid #5c1a0633; }
+dt { font-weight: 600; }
+dd { font: 400 15px/1.6 var(--f-mono); }
+iframe { width: 100%; height: 480px; border: 0; border-radius: var(--r-xl); background: var(--areia-100); box-shadow: var(--vidro-sombra); }
+
+@media (max-width: 980px) {
+  .grade { grid-template-columns: 1fr; }
+  iframe { height: 360px; }
+}

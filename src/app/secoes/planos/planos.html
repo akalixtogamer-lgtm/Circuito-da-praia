@@ -1,0 +1,66 @@
+<section class="secao" id="planos" aria-labelledby="titulo-planos">
+  <span class="orb orb-laranja orb-vivo o1"></span>
+  <span class="orb orb-sol orb-vivo volta o2"></span>
+  <div class="container">
+    <div class="cabecalho">
+      <h2 id="titulo-planos">Planos</h2>
+      <p>Quanto mais longo o plano, menor o valor por mês. A contratação é online, pelo NextFit.</p>
+    </div>
+
+    @if (escolha()) {
+      <p class="escolha" role="status">
+        <span>Você escolheu <strong>{{ escolha() }}</strong>. Estes são os planos para treinar com a gente.</span>
+        <button type="button" (click)="limpar()">Ver todos</button>
+      </p>
+    }
+
+    <ul class="grade">
+      @for (p of planos; track p.nome; let i = $index) {
+        <li appLuz [class]="ritmo()" [class.luz-sol]="p.selo" [style.--atraso]="0.6 + i * 0.14 + 's'">
+          <article class="plano vivo-corpo" [class.espelho]="p.selo" [class.vidro]="!p.selo">
+          <div class="nome">
+            <h3>{{ p.nome }}</h3>
+            @if (p.selo) { <span class="badge badge-sol">{{ p.selo }}</span> }
+          </div>
+          <p class="valor">
+            <span class="moeda">R$</span>
+            <span class="preco" [class.cromo-sol]="p.selo">{{ p.total }}</span>
+            <span class="mes">{{ p.total === p.valor ? 'por mês' : 'no total, R$ ' + p.valor + ' por mês' }}</span>
+          </p>
+          <p class="cobranca">{{ p.cobranca }}</p>
+          <ul class="itens">
+            @for (item of p.itens; track item) { <li>{{ item }}</li> }
+          </ul>
+          <a [appBotao]="p.selo ? 'primario' : 'vidro'" [href]="nextfit" target="_blank" rel="noopener"
+             [attr.aria-label]="'Assinar plano ' + p.nome + ' no NextFit'">Assinar {{ p.nome.toLowerCase() }}</a>
+          </article>
+        </li>
+      }
+    </ul>
+
+    <div class="extras">
+      <div appLuz [class]="ritmo()" style="--atraso: 1.02s">
+      <article class="vidro vivo-corpo extra">
+        <div>
+          <h3>Aula avulsa ou experimental</h3>
+          <p>Vale por 1 dia. É o melhor jeito de conhecer o treino.</p>
+        </div>
+        <p class="numero">R$ 50</p>
+        <a appBotao="secundario" [href]="linkAula()" target="_blank" rel="noopener">Agendar aula</a>
+      </article>
+      </div>
+      @if (!escolha()) {
+      <div appLuz>
+      <article class="vidro vivo-corpo extra">
+        <div>
+          <h3>Consultoria online</h3>
+          <p>1 mês, com cobrança recorrente.</p>
+        </div>
+        <p class="numero">R$ 120</p>
+        <a appBotao="secundario" [href]="nextfit" target="_blank" rel="noopener">Contratar</a>
+      </article>
+      </div>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,22 @@
+<section class="secao" id="comunidade" aria-labelledby="titulo-comunidade">
+  <span class="orb orb-mar o1"></span>
+  <div class="container">
+    <div class="topo">
+      <div class="cabecalho">
+        <h2 id="titulo-comunidade">Quem treina junto, volta</h2>
+        <p>As fotos são do nosso Instagram. Toque no crédito para abrir o post.</p>
+      </div>
+      <a appBotao="espelho" [href]="instagram" target="_blank" rel="noopener">Seguir no Instagram</a>
+    </div>
+    <div class="mural">
+      <app-foto
+        class="principal"
+        src="images/comunidade.webp"
+        alt="Grupo grande de alunos reunido sob a tenda laranja"
+        post="https://www.instagram.com/p/DbHa0mVFO5C/" />
+      @for (f of fotos; track f.nome) {
+        <app-foto [src]="f.foto" [alt]="f.alt ?? ''" [post]="f.post" [gradiente]="f.gradiente" />
+      }
+    </div>
+  </div>
+</section>
